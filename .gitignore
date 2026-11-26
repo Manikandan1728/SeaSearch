@@ -1,0 +1,130 @@
+# ==============================================================================
+# SeaSearch — Comprehensive .gitignore
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Secrets and Credentials — NEVER track in version control
+# ------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+*.enc
+*.pem
+*.key
+data/.key
+data/telegram_sessions/
+
+# ------------------------------------------------------------------------------
+# 2. Private Application Data & Local Databases
+# ------------------------------------------------------------------------------
+data/app_storage/
+data/benchmark_eval/
+data/reports/
+data/models/
+data/sqlite/*
+data/chroma/*
+data/datasets/*
+data/evaluation/*
+data/backups/*
+
+# Preserve empty directory placeholders
+!data/.gitkeep
+!data/sqlite/.gitkeep
+!data/chroma/.gitkeep
+!data/datasets/.gitkeep
+!data/telegram_sessions/.gitkeep
+
+# Any SQLite files anywhere in the repository
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+
+# ------------------------------------------------------------------------------
+# 3. Python Virtual Environments and Caches
+# ------------------------------------------------------------------------------
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+eggs/
+*.egg
+*.egg-info/
+*.manifest
+pip-wheel-metadata/
+
+# Testing and linting caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+
+# Development diagnostic scratches
+scratch/
+
+# ------------------------------------------------------------------------------
+# 4. Frontend Dependencies and Build Outputs
+# ------------------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+.vite/
+*.tsbuildinfo
+frontend/.env
+frontend/.env.local
+
+# ------------------------------------------------------------------------------
+# 5. Model Weights and Binary Tensors (Local caching only)
+# ------------------------------------------------------------------------------
+*.bin
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+
+# ------------------------------------------------------------------------------
+# 6. Logs and Temporary Files
+# ------------------------------------------------------------------------------
+*.log
+backend_run.log
+logs/
+*.tmp
+*.temp
+*.bak
+
+# ------------------------------------------------------------------------------
+# 7. Operating System and IDE Files
+# ------------------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
